@@ -80,6 +80,20 @@ function style(terrain: boolean): StyleSpecification {
 const scaleAt = (zoom: number, lat: number) => (512 * 2 ** zoom) / (2 * Math.PI * Math.cos((lat * Math.PI) / 180));
 const zoomFor = (v: View) => Math.log2(((WINDOW / v.width) * 2 * Math.PI * Math.cos((v.lat * Math.PI) / 180)) / 512);
 
+/**
+ * A copy made of plain pixels. A canvas drawn from the map keeps relying on the
+ * graphics card, and a film's worth of those crashes some cards halfway through,
+ * leaving black frames. Only going through the pixels cuts that tie.
+ */
+function detached(canvas: HTMLCanvasElement, ctx: CanvasRenderingContext2D): HTMLCanvasElement {
+  const copy = document.createElement('canvas');
+  copy.width = canvas.width;
+  copy.height = canvas.height;
+  copy.getContext('2d', { willReadFrequently: true })!.putImageData(ctx.getImageData(0, 0, canvas.width, canvas.height), 0, 0);
+  canvas.width = canvas.height = 0; // gives the memory back right away
+  return copy;
+}
+
 /** Takes still pictures of the map, so that the film never waits for the network. */
 export class Photographer {
   private map: MapLibre;
@@ -134,7 +148,7 @@ export class Photographer {
       ctx.globalCompositeOperation = 'destination-in';
       ctx.fillStyle = edge;
       ctx.fillRect(0, 0, canvas.width, canvas.height);
-      out.push({ canvas, lon: view.lon, lat: view.lat, scale: scaleAt(zoom, view.lat), size: SIZE });
+      out.push({ canvas: detached(canvas, ctx), lon: view.lon, lat: view.lat, scale: scaleAt(zoom, view.lat), size: SIZE });
     }
     return out;
   }
