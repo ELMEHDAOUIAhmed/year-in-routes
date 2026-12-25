@@ -26,6 +26,9 @@ output { font-variant-numeric: tabular-nums; min-width: 3em; text-align: right; 
 aside { background: var(--panel); padding: 28px; overflow-y: auto; display: flex; flex-direction: column; gap: 24px; }
 h1 { font-size: 34px; font-weight: 850; font-stretch: 125%; line-height: 1.02; letter-spacing: -0.02em; margin: 0; text-wrap: balance; }
 p, ol { margin: 0; }
+.by { margin-top: 6px; font-size: 17px; color: var(--soft); }
+.by a { color: var(--ink); font-weight: 650; text-decoration: none; }
+.by a:hover { text-decoration: underline; }
 a { color: inherit; }
 fieldset { border: 0; padding: 0; margin: 0; }
 legend, .row label, .stack > label { font-weight: 650; padding: 0; margin-bottom: 8px; }

@@ -1,5 +1,7 @@
 # Year in routes
 
+by [ELMEHDAOUI Ahmed](https://www.linkedin.com/in/ahmed-elmehdaoui-234182278/)
+
 Turn a year of sport into a video. Load your Strava export, pick a design, and save an MP4 for your story or feed.
 
 **[Open the app](https://year-in-routes.vercel.app)** · [Get your data](#get-your-data) · [Make a video](#make-a-video) · [Run it yourself](#run-it-yourself)
