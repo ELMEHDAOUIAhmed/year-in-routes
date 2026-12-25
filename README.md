@@ -10,6 +10,8 @@ Your files are read in your browser. They are never uploaded, and there is no ac
 
 > Everything shown here is invented. The athlete does not exist and nobody ran these routes.
 
+![Both sections side by side: the map film, and the route designs](docs/media/both.webp)
+
 ## Two sections
 
 ### Map film
@@ -27,7 +29,7 @@ Three designs made only from the shapes of your routes, in light or dark.
 | ![Twelve months of routes wrap onto a globe](docs/media/globe.webp) | ![The camera flies through routes hanging in space](docs/media/flight.webp) | ![All routes pile up on one spot](docs/media/pile.webp) |
 | A calendar fills up, then wraps onto a globe | A flight through the year | Every route on one spot |
 
-Full videos: [map film](docs/media/map.mp4), [globe](docs/media/globe.mp4), [flight](docs/media/flight.mp4), [pile](docs/media/pile.mp4)
+Full videos: [both sections](docs/media/both.mp4), [map film](docs/media/map.mp4), [globe](docs/media/globe.mp4), [flight](docs/media/flight.mp4), [pile](docs/media/pile.mp4)
 
 ## Get your data
 
@@ -106,13 +108,21 @@ It is a static site, so any web host will do. On Vercel, import the repository a
 
 Never commit a real export. `.gitignore` blocks ZIP, GPX, TCX, FIT and CSV exports to help with that.
 
+## Inspired by
+
+The ideas behind both sections come from other people, and they deserve the credit.
+
+- **Routes** is modelled on [Runimate](https://runimate.vercel.app) by [@runarchive.js](https://www.instagram.com/runarchive.js), a personal, non-profit project. Its yearly recap has more designs than this one and opens with a key that its maker shares on Instagram. If you like Globe, Flight or Pile, go and see the original.
+- **Map film** is modelled on a year-in-sport film that Rosen Todorov shared on Instagram.
+
+The code here was written from scratch, after watching their videos. If you are one of them and would like something changed, please [open an issue](https://github.com/ELMEHDAOUIAhmed/year-in-routes/issues).
+
 ## Credits
 
 - Maps: [OpenFreeMap](https://openfreemap.org), [© OpenMapTiles](https://www.openmaptiles.org/), data from [OpenStreetMap](https://www.openstreetmap.org/copyright). The credit inside the map film must stay in the video.
 - Terrain: [Terrain Tiles on AWS](https://registry.opendata.aws/terrain-tiles/), with elevation data from USGS, NOAA and [others](https://github.com/tilezen/joerd/blob/master/docs/attribution.md).
 - Country shapes: [Natural Earth](https://www.naturalearthdata.com).
 - Sample routes: made with the [FOSSGIS routing service](https://routing.openstreetmap.de) from OpenStreetMap data, available under the [ODbL](https://opendatacommons.org/licenses/odbl/).
-- The route designs are inspired by [Runimate](https://runimate.vercel.app) by @runarchive.js.
 
 ## Author
 
